@@ -68,21 +68,29 @@
   })();
 
   /* ---------- Đợt may: dải thông báo, đếm ngược ---------- */
-  var mo = Date.parse(MC.dot.mo), dong = Date.parse(MC.dot.dong);
+  var cacDot = [].concat(MC.dot), dot, mo, dong;
+  /* Đợt đang nhận; hết đợt này thì sang đợt sau, hết cả thì giữ đợt cuối */
+  function chonDot() {
+    var t = luc();
+    dot = cacDot.filter(function (d) { return t < Date.parse(d.dong); })[0] || cacDot[cacDot.length - 1];
+    mo = Date.parse(dot.mo); dong = Date.parse(dot.dong);
+  }
+  chonDot();
   function dangNhan() { return luc() >= mo && luc() < dong; }
   function veDot() {
+    chonDot();
     var t = luc(), con = dong - t, hop = $("#dem-nguoc"), chu;
     var ngay = Math.floor(con / 864e5), gio = Math.floor(con / 36e5) % 24, phut = Math.floor(con / 6e4) % 60;
-    if (t < mo) { chu = MC.dot.ten + " mở nhận đơn ngày " + ngayVN(mo).d + "/" + ngayVN(mo).m; hop.hidden = true; }
+    if (t < mo) { chu = dot.ten + " mở nhận đơn ngày " + ngayVN(mo).d + "/" + ngayVN(mo).m; hop.hidden = true; }
     else if (con > 0) {
-      chu = ngay >= 1 ? "Đồ Tết Xuân Thảnh: còn " + ngay + " ngày " + gio + " giờ|" + " để đặt may đợt 1" : "Hôm nay chốt đơn đồ Tết, Min khoá sổ lúc " + MC.dot.hanChu;
+      chu = ngay >= 1 ? "Đồ Tết Xuân Thảnh: còn " + ngay + " ngày " + gio + " giờ|" + " để đặt may đợt " + dot.so : "Hôm nay chốt đơn đồ Tết đợt " + dot.so + ", Min khoá sổ lúc " + dot.hanChu;
       hop.hidden = false;
       hop.innerHTML = "<div><b>" + ngay + "</b><span>ngày</span></div><div><b>" + so2(gio) + "</b><span>giờ</span></div><div><b>" + so2(phut) + "</b><span>phút</span></div>";
-      $("#xt-han").textContent = "Nhận đơn đến " + MC.dot.hanChu + ". Chị nhận hàng dự kiến từ " + MC.dot.giao + ".";
+      $("#xt-han").textContent = "Đợt may " + dot.so + " nhận đơn đến " + dot.hanChu + ". " + dot.hang + ".";
     } else {
-      chu = MC.dot.ten + " đã khoá sổ. Chị nhắn Min để hỏi đợt tiếp theo";
+      chu = dot.ten + " đã khoá sổ. Chị nhắn Min để hỏi đợt tiếp theo";
       hop.hidden = true;
-      $("#xt-han").textContent = "Đợt 1 đã khoá sổ lúc " + MC.dot.hanChu + ". Chị thích mẫu nào cứ thêm vào phiếu, Min báo lại lịch may gần nhất.";
+      $("#xt-han").textContent = "Đợt " + dot.so + " đã khoá sổ lúc " + dot.hanChu + ". Chị thích mẫu nào cứ thêm vào phiếu, Min báo lại lịch may gần nhất.";
     }
     chu = chu.split("|"); $("#bao-chu").innerHTML = esc(chu[0]) + (chu[1] ? '<span class="dai">' + esc(chu[1]) + "</span>" : "");
     var cuoi = ngayVN(dong - 6e4);
@@ -339,7 +347,7 @@
       }).join("") + "</fieldset>" +
       (m.cat === "phu-kien" ? "" : '<div class="xem-mau"><label class="o"><span>Màu lụa</span><select id="xem-mau">' + opt + '</select></label><i aria-hidden="true"></i></div>') +
       '<div class="xem-nut"><button type="button" class="nut nut-dam" data-them="' + m.id + '">Thêm vào phiếu may</button><button type="button" class="nut nut-vien-dam" data-chia="' + m.id + '">Gửi cho bạn bè</button></div>' +
-      '<ul class="xem-hua">' + (m.tet ? (dangNhan() ? "<li>Nhận đơn đến " + MC.dot.hanChu + ", hàng về dự kiến " + MC.dot.giao + "</li>" : luc() >= dong ? "<li>Đợt 1 đã khoá sổ, Min báo lại lịch may gần nhất</li>" : "") : "<li>Min may 5 đến 7 ngày rồi gửi</li>") +
+      '<ul class="xem-hua">' + (m.tet ? (dangNhan() ? "<li>Nhận đơn đến " + dot.hanChu + "</li><li>" + dot.hang + "</li>" : luc() >= dong ? "<li>Đợt " + dot.so + " đã khoá sổ, Min báo lại lịch may gần nhất</li>" : "") : "<li>Min may 5 đến 7 ngày rồi gửi</li>") +
       "<li>Cọc 200.000đ mỗi sản phẩm</li><li>Hỗ trợ điều chỉnh đồ trong vòng 7 ngày</li></ul></div>";
     if (!nhieu) $$(".mon input", xem).forEach(function (i) { i.style.display = "none"; });
     mauO();

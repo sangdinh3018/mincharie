@@ -7,9 +7,14 @@ window.MC = {
   zalo: "https://zalo.me/0919842193",
   link: "https://sangdinh3018.github.io/mincharie/",
 
-  /* Đợt may Tết. Hết đợt thì đổi ngày cho đợt mới. */
-  dot: { ten: "Xuân Thảnh đợt 1", mo: "2026-12-20T00:00:00+07:00", dong: "2026-12-28T00:00:00+07:00",
-         hanChu: "24:00 ngày 27/12", giao: "03/01 đến 10/01/2027" },
+  /* Các đợt may Tết, xếp theo ngày. Hết đợt trước trang tự chuyển sang đợt sau; thêm đợt mới thì thêm một dòng.
+     hang: câu nói với khách về ngày nhận hoặc gửi hàng của đợt đó. */
+  dot: [
+    { ten: "Xuân Thảnh đợt 1", so: 1, mo: "2026-12-20T00:00:00+07:00", dong: "2026-12-28T00:00:00+07:00",
+      hanChu: "24:00 ngày 27/12", hang: "Chị nhận hàng dự kiến từ 03/01 đến 10/01/2027" },
+    { ten: "Xuân Thảnh đợt 2", so: 2, mo: "2026-12-28T00:00:00+07:00", dong: "2027-01-07T00:00:00+07:00",
+      hanChu: "24:00 ngày 06/01", hang: "Min gửi hàng trước ngày 17/01/2027" }
+  ],
 
   /* 7 mẫu Xuân Thảnh, theo bảng giá Quỳnh chốt ngày 18/12/2026. */
   xt: [
