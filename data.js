@@ -94,7 +94,7 @@ window.MC = {
     { id: "p71", cat: "mac-nha", name: "Bộ mặc nhà cổ đổ", note: "", img: ["assets/p/71-a.webp","assets/p/71-b.webp"], price: [["Áo", "350.000"], ["Quần ngắn", "280.000", "quần"], ["Quần dài", "430.000", "quần"]] },
     { id: "p72", cat: "mac-nha", name: "Bộ mặc nhà sát nách", note: "hồng", img: ["assets/p/72-a.webp","assets/p/72-b.webp"], price: [["Áo", "295.000"], ["Quần", "190.000"]] },
     { id: "p73", cat: "mac-nha", name: "Bộ mặc nhà 2 dây", note: "vàng be", img: ["assets/p/73-a.webp","assets/p/73-b.webp"], price: [["Áo", "220.000"], ["Quần", "190.000"]] },
-    { id: "p74", cat: "mac-nha", name: "Bộ mặc nhà sát nách", note: "có mặt sau.", img: ["assets/p/74-a.webp", "assets/p/74-b.webp"], price: [["Áo", "295.000"], ["Quần", "190.000"]] },
+    { id: "p74", cat: "mac-nha", name: "Bộ mặc nhà sát nách", note: "có mặt sau", img: ["assets/p/74-a.webp", "assets/p/74-b.webp"], price: [["Áo", "295.000"], ["Quần", "190.000"]] },
 
     /* Phụ kiện */
     { id: "p76", cat: "phu-kien", name: "Dây buộc tóc loại to", note: "", img: ["assets/p/76-a.webp","assets/p/76-b.webp"], price: [["", "50.000"]] },
