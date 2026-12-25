@@ -22,13 +22,18 @@
 
   /* ---------- Mẫu ---------- */
   var xemHet = thamSo.get("xem") === "het";
-  MC.xt.forEach(function (m) { m.tet = true; m.luc = Date.parse(m.open); });
-  function daMo(m) { return !m.tet || xemHet || luc() >= m.luc; }
-  function tatCa() { return MC.xt.filter(daMo).concat(MC.items); }
+  /* an: mẫu Min tạm ẩn. open: giờ mở bán, mẫu nào cũng đặt được */
+  MC.xt = MC.xt.filter(function (m) { return !m.an; }); MC.items = MC.items.filter(function (m) { return !m.an; });
+  MC.xt.forEach(function (m) { m.tet = true; });
+  MC.xt.concat(MC.items).forEach(function (m) { m.luc = m.open ? Date.parse(m.open) : 0; });
+  function daMo(m) { return !m.luc || xemHet || luc() >= m.luc; }
+  function tatCa() { return MC.xt.concat(MC.items).filter(daMo); }
+  /* Ảnh Xuân Thảnh cũ có hai cỡ và ghi không kèm đuôi; ảnh khác là một file */
+  function haiCo(s) { return !/\.\w+$/.test(s); }
   function tim(id) { return tatCa().filter(function (m) { return m.id === id; })[0]; }
   function anh(m, i, sizes, them) {
     var s = m.img[i], alt = esc(m.name + (m.note ? ", " + m.note : "") + (i ? ", góc khác" : ""));
-    var nguon = m.tet ? 'src="' + s + '-480.webp" srcset="' + s + "-480.webp 480w, " + s + '-960.webp 960w" sizes="' + sizes + '" width="480" height="640"' : 'src="' + s + '" width="640" height="854"';
+    var nguon = haiCo(s) ? 'src="' + s + '-480.webp" srcset="' + s + "-480.webp 480w, " + s + '-960.webp 960w" sizes="' + sizes + '" width="480" height="640"' : 'src="' + s + '" width="640" height="854"';
     return "<img " + nguon + ' alt="' + alt + '" decoding="async" ' + (them || 'loading="lazy"') + ">";
   }
   /* Nhóm "chọn một": mặc định lấy món đầu tiên của nhóm */
@@ -56,7 +61,7 @@
   /* ---------- Giá "từ" ở đầu trang: tự tính từ dữ liệu ---------- */
   (function () {
     var thap = { dam: Infinity, vay: Infinity, ao: Infinity };
-    MC.xt.concat(MC.items).forEach(function (m) {
+    MC.xt.concat(MC.items.filter(daMo)).forEach(function (m) {
       m.price.forEach(function (p) {
         var g = so(p[1]), t = khongDau(p[0] || m.name); if (!g) return;
         if (m.cat === "dam") thap.dam = Math.min(thap.dam, g);
@@ -94,7 +99,7 @@
     }
     chu = chu.split("|"); $("#bao-chu").innerHTML = esc(chu[0]) + (chu[1] ? '<span class="dai">' + esc(chu[1]) + "</span>" : "");
     var cuoi = ngayVN(dong - 6e4);
-    $("#loi-tet").textContent = t < mo ? "7 mẫu Xuân Thảnh sắp mở nhận đơn" : con > 0 ? "7 mẫu Xuân Thảnh, nhận đơn đến hết " + cuoi.d + "/" + cuoi.m : "7 mẫu Xuân Thảnh, hỏi lịch đợt tiếp theo";
+    $("#loi-tet").textContent = t < mo ? MC.xt.length + " mẫu Xuân Thảnh sắp mở nhận đơn" : con > 0 ? MC.xt.length + " mẫu Xuân Thảnh, nhận đơn đến hết " + cuoi.d + "/" + cuoi.m : MC.xt.length + " mẫu Xuân Thảnh, hỏi lịch đợt tiếp theo";
     $$("[data-het]").forEach(function (e) { e.hidden = t > Date.parse(e.dataset.het); });
   }
 
@@ -105,8 +110,9 @@
     return a.h + ":00 " + ngay;
   }
   var ray = $("#ray"), dauVet = "";
+  ray.setAttribute("aria-label", MC.xt.length + " mẫu Xuân Thảnh, vuốt ngang để xem");
   function veRay() {
-    var vet = MC.xt.map(function (m) { return daMo(m) ? 1 : henGio(m); }).join();
+    var vet = MC.xt.map(function (m) { return daMo(m) ? 1 : henGio(m); }).join() + "|" + MC.items.filter(daMo).length;
     if (vet === dauVet) return false; dauVet = vet;
     ray.innerHTML = MC.xt.map(function (m) {
       if (!daMo(m)) return '<li><div class="mau kin"><span class="mau-anh"><b aria-hidden="true">' + m.so + '</b></span><span class="the"><span class="the-hieu">Mẫu số ' + m.so + "</span><strong>Hẹn chị " + henGio(m) + "</strong><small>Min mở mẫu này trên Threads và ngay tại đây.</small></span></div></li>";
@@ -340,7 +346,7 @@
     var opt = '<option value="">Giữ màu như ảnh</option>' + ["ruby", "tochau"].map(function (l) { return '<optgroup label="' + MC.silk[l].name + '">' + MC.silk[l].colors.map(function (c) { var t = tenMau(l, c[0]); return '<option value="' + esc(t) + '"' + (t === phieu.mau ? " selected" : "") + ">" + esc(c[0]) + "</option>"; }).join("") + "</optgroup>"; }).join("");
     xem.innerHTML = '<button type="button" class="dong" data-dong aria-label="Đóng"></button><div class="xem-anh" tabindex="0" aria-label="Ảnh của mẫu, vuốt ngang để xem thêm">' +
       anh(m, 0, "(max-width: 760px) 100vw, 520px", "") + (m.img[1] ? anh(m, 1, "(max-width: 760px) 100vw, 520px") : "") +
-      (m.clip ? '<video controls muted loop playsinline preload="none" poster="' + m.img[0] + '-480.webp" src="' + m.clip + '" aria-label="Video mẫu ' + esc(m.name) + '"></video>' : "") + "</div>" +
+      (m.clip ? '<video controls muted loop playsinline preload="none" poster="' + m.img[0] + (haiCo(m.img[0]) ? "-480.webp" : "") + '" src="' + m.clip + '" aria-label="Video mẫu ' + esc(m.name) + '"></video>' : "") + "</div>" +
       '<div class="xem-chu"><h2 id="xem-ten">' + esc(m.name) + "</h2>" + (m.note ? "<p>" + esc(m.note) + "</p>" : "") + (m.hook ? '<p class="hook">' + esc(m.hook) + "</p>" : "") +
       '<fieldset class="mon"><legend>' + (nhieu ? "Chị lấy món nào?" : "Giá may theo số đo") + "</legend>" + m.price.map(function (p, i) {
         return "<label>" + '<input type="checkbox" value="' + i + '" data-n="' + esc(p[2] || "") + '"' + (chon[i] ? " checked" : "") + (nhieu ? "" : " hidden") + "><span>" + esc(p[0] || m.name) + "</span><b>" + tien(so(p[1])) + "</b></label>";

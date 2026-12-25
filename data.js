@@ -2,6 +2,8 @@
    - price: mỗi dòng là một món, ["tên món", "giá"]. Giá để "" thì trang ghi "Hỏi Min".
      Hai món chỉ chọn một (ví dụ chân váy 1 lớp hoặc 2 lớp) thì thêm chữ nhóm giống nhau ở cuối.
    - open: giờ ra mắt của mẫu. Trước giờ đó trang chỉ hiện "hẹn 21:00", tới giờ tự mở.
+   - an: true là mẫu đang ẩn, trang không hiện.
+   - Trang điều hành cũng ghi vào file này (nút Sửa ở tab Website). Sửa tay thì lấy bản mới nhất về trước.
    - Muốn xem trước cả 7 mẫu: thêm ?xem=het vào cuối đường link. */
 window.MC = {
   zalo: "https://zalo.me/0919842193",
