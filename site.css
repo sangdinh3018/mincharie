@@ -304,6 +304,13 @@ details>:not(summary){padding-bottom:22px;max-width:62ch}
 @keyframes mo{from{opacity:0;transform:translateY(22px)}}
 .xem-anh{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;background:var(--man-nhat);height:min(720px,calc(100dvh - 40px))}
 .xem-anh>*{flex:0 0 100%;width:100%;height:100%;object-fit:cover;object-position:50% 20%;scroll-snap-align:start}
+.xem-khung{position:relative;min-width:0}
+.xem-so{position:absolute;left:12px;top:12px;padding:3px 10px;border-radius:99px;background:rgba(42,10,18,.62);color:#fff;font-size:.82rem;font-weight:600;pointer-events:none}
+.xem-lui,.xem-toi{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.88);cursor:pointer;display:grid;place-items:center}
+.xem-lui{left:10px}.xem-toi{right:10px}
+.xem-lui::before,.xem-toi::before{content:"";width:10px;height:10px;border:solid var(--man);border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}
+.xem-lui::before{transform:translateX(2px) rotate(-135deg)}
+.xem-lui:disabled,.xem-toi:disabled{visibility:hidden}
 .xem-chu{position:relative;overflow-y:auto;max-height:min(720px,calc(100dvh - 40px));padding:34px clamp(20px,3vw,40px) 30px;overscroll-behavior:contain}
 .xem-chu h2{font-size:clamp(2rem,3.4vw,2.8rem);padding-right:46px}
 .xem-chu>p{margin-top:6px;color:var(--muc-nhat)}

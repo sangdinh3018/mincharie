@@ -342,11 +342,12 @@
   var xem = $("#xem"), truoc = null;
   function moMau(id, tuLink) {
     var m = tim(id); if (!m) return false;
-    var chon = macDinh(m), nhieu = m.price.length > 1;
+    var chon = macDinh(m), nhieu = m.price.length > 1, tam = m.img.length + (m.clip ? 1 : 0);
     var opt = '<option value="">Giữ màu như ảnh</option>' + ["ruby", "tochau"].map(function (l) { return '<optgroup label="' + MC.silk[l].name + '">' + MC.silk[l].colors.map(function (c) { var t = tenMau(l, c[0]); return '<option value="' + esc(t) + '"' + (t === phieu.mau ? " selected" : "") + ">" + esc(c[0]) + "</option>"; }).join("") + "</optgroup>"; }).join("");
-    xem.innerHTML = '<button type="button" class="dong" data-dong aria-label="Đóng"></button><div class="xem-anh" tabindex="0" aria-label="Ảnh của mẫu, vuốt ngang để xem thêm">' +
-      anh(m, 0, "(max-width: 760px) 100vw, 520px", "") + (m.img[1] ? anh(m, 1, "(max-width: 760px) 100vw, 520px") : "") +
+    xem.innerHTML = '<button type="button" class="dong" data-dong aria-label="Đóng"></button><div class="xem-khung"><div class="xem-anh" tabindex="0" aria-label="Ảnh của mẫu, vuốt ngang để xem thêm">' +
+      m.img.map(function (x, i) { return anh(m, i, "(max-width: 760px) 100vw, 520px", i ? undefined : " "); }).join("") +
       (m.clip ? '<video controls muted loop playsinline preload="none" poster="' + m.img[0] + (haiCo(m.img[0]) ? "-480.webp" : "") + '" src="' + m.clip + '" aria-label="Video mẫu ' + esc(m.name) + '"></video>' : "") + "</div>" +
+      (tam > 1 ? '<button type="button" class="xem-lui" data-lat="-1" aria-label="Ảnh trước" disabled></button><button type="button" class="xem-toi" data-lat="1" aria-label="Ảnh sau"></button><span class="xem-so" aria-hidden="true">1/' + tam + "</span>" : "") + "</div>" +
       '<div class="xem-chu"><h2 id="xem-ten">' + esc(m.name) + "</h2>" + (m.note ? "<p>" + esc(m.note) + "</p>" : "") + (m.hook ? '<p class="hook">' + esc(m.hook) + "</p>" : "") +
       '<fieldset class="mon"><legend>' + (nhieu ? "Chị lấy món nào?" : "Giá may theo số đo") + "</legend>" + m.price.map(function (p, i) {
         return "<label>" + '<input type="checkbox" value="' + i + '" data-n="' + esc(p[2] || "") + '"' + (chon[i] ? " checked" : "") + (nhieu ? "" : " hidden") + "><span>" + esc(p[0] || m.name) + "</span><b>" + tien(so(p[1])) + "</b></label>";
@@ -356,6 +357,7 @@
       '<ul class="xem-hua">' + (m.tet ? (dangNhan() ? "<li>Nhận đơn đến " + dot.hanChu + "</li><li>" + dot.hang + "</li>" : luc() >= dong ? "<li>Đợt " + dot.so + " đã khoá sổ, Min báo lại lịch may gần nhất</li>" : "") : "<li>Min may 5 đến 7 ngày rồi gửi</li>") +
       "<li>Cọc 200.000đ mỗi sản phẩm</li><li>Hỗ trợ điều chỉnh đồ trong vòng 7 ngày</li></ul></div>";
     if (!nhieu) $$(".mon input", xem).forEach(function (i) { i.style.display = "none"; });
+    if (tam > 1) $(".xem-anh", xem).addEventListener("scroll", function () { var n = Math.round(this.scrollLeft / this.clientWidth); $(".xem-so", xem).textContent = n + 1 + "/" + tam; $(".xem-lui", xem).disabled = n < 1; $(".xem-toi", xem).disabled = n > tam - 2; $$("video", this).forEach(function (v) { if (n !== tam - 1) v.pause(); }); }, { passive: true });
     mauO();
     truoc = tuLink ? null : document.activeElement;
     if (!xem.open) { if (xem.showModal) xem.showModal(); else xem.setAttribute("open", ""); }
@@ -378,6 +380,7 @@
   });
   xem.addEventListener("click", function (e) {
     if (e.target === xem || e.target.closest("[data-dong]")) return dongMau();
+    var l = e.target.closest("[data-lat]"); if (l) { var k = $(".xem-anh", xem); return k.scrollBy({ left: l.dataset.lat * k.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
     var t = e.target.closest("[data-them]"), c = e.target.closest("[data-chia]");
     if (t) {
       var chon = $$(".mon input", xem).filter(function (i) { return i.checked; }).map(function (i) { return +i.value; });
