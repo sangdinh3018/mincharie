@@ -328,6 +328,7 @@ details>:not(summary){padding-bottom:22px;max-width:62ch}
 .xem-mau.nhu-anh i{display:none}
 .xem-mau i{height:48px;border-radius:4px;border:1px solid rgba(42,22,25,.22);background:var(--c,transparent);transition:background-color .5s}
 .xem-nut{display:grid;gap:10px;margin-top:22px}
+.chia{min-height:44px;padding:0;margin-top:10px;border:0;background:none;color:var(--man);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .xem-hua{margin-top:18px;padding-top:14px;background:repeating-linear-gradient(90deg,#B9A6A0 0 1px,transparent 1px 10px) left top/100% 6px no-repeat;font-size:.92rem;color:var(--muc-nhat)}
 .xem-hua li{padding:2px 0}
 body.khoa{overflow:hidden}
@@ -338,7 +339,7 @@ body.khoa{overflow:hidden}
 
 /* Hiện dần khi cuộn, chỉ khi có JS và máy cho phép chuyển động */
 @media(prefers-reduced-motion:no-preference){
-  .js .hien-dan{opacity:0;transform:translateY(22px);transition:opacity .8s var(--em),transform .9s var(--em)}
+  .js .hien-dan{opacity:0;transform:translateY(22px);transition:opacity .45s var(--em),transform .5s var(--em)}
   .js .hien-dan.thay{opacity:1;transform:none}
   .js .mo-dau h1{animation:len .9s var(--em) both}
   .js .mo-dau-chu>p{animation:len .9s .12s var(--em) both}

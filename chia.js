@@ -1,0 +1,2 @@
+/* Mẫu đã có trang và ảnh xem trước riêng (tools/anh-chia-se.mjs bên trang điều hành tạo). */
+window.MC_CHIA = ["yen-chi","ruou-xuan","nau-tram","nut-duyen","loc-biec","canh-en","may-som","p18","p19","p20","p25","p26","p27","p28","p29","p30","p31","p32","p33","p34","p35","p36","p37","p38","p39","p40","p41","p42","p43","p44","p48","p49","p50","p51","p52","p54","p55","p56","p57","p58","p59","p60","p63","p64","p65","p66","p67","p68","p70","p71","p72","p73","p74","p76","p77"];

@@ -353,9 +353,9 @@
         return "<label>" + '<input type="checkbox" value="' + i + '" data-n="' + esc(p[2] || "") + '"' + (chon[i] ? " checked" : "") + (nhieu ? "" : " hidden") + "><span>" + esc(p[0] || m.name) + "</span><b>" + tien(so(p[1])) + "</b></label>";
       }).join("") + "</fieldset>" +
       (m.cat === "phu-kien" ? "" : '<div class="xem-mau"><label class="o"><span>Màu lụa</span><select id="xem-mau">' + opt + '</select></label><i aria-hidden="true"></i></div>') +
-      '<div class="xem-nut"><button type="button" class="nut nut-dam" data-them="' + m.id + '">Thêm vào phiếu may</button><button type="button" class="nut nut-vien-dam" data-chia="' + m.id + '">Gửi cho bạn bè</button></div>' +
+      '<div class="xem-nut"><button type="button" class="nut nut-dam" data-them="' + m.id + '">Thêm vào phiếu may</button><button type="button" class="nut nut-vien-dam" data-hoi="' + m.id + '">Hỏi Min qua Zalo</button></div>' +
       '<ul class="xem-hua">' + (m.tet ? (dangNhan() ? "<li>Nhận đơn đến " + dot.hanChu + "</li><li>" + dot.hang + "</li>" : luc() >= dong ? "<li>Đợt " + dot.so + " đã khoá sổ, Min báo lại lịch may gần nhất</li>" : "") : "<li>Min may 5 đến 7 ngày rồi gửi</li>") +
-      "<li>Cọc 200.000đ mỗi sản phẩm</li><li>Hỗ trợ điều chỉnh đồ trong vòng 7 ngày</li></ul></div>";
+      "<li>Cọc 200.000đ mỗi sản phẩm</li><li>Hỗ trợ điều chỉnh đồ trong vòng 7 ngày</li></ul><button type=\"button\" class=\"chia\" data-chia=\"" + m.id + "\">Gửi mẫu này cho bạn bè</button></div>";
     if (!nhieu) $$(".mon input", xem).forEach(function (i) { i.style.display = "none"; });
     if (tam > 1) $(".xem-anh", xem).addEventListener("scroll", function () { var n = Math.round(this.scrollLeft / this.clientWidth); $(".xem-so", xem).textContent = n + 1 + "/" + tam; $(".xem-lui", xem).disabled = n < 1; $(".xem-toi", xem).disabled = n > tam - 2; $$("video", this).forEach(function (v) { if (n !== tam - 1) v.pause(); }); }, { passive: true });
     mauO();
@@ -381,7 +381,12 @@
   xem.addEventListener("click", function (e) {
     if (e.target === xem || e.target.closest("[data-dong]")) return dongMau();
     var l = e.target.closest("[data-lat]"); if (l) { var k = $(".xem-anh", xem); return k.scrollBy({ left: l.dataset.lat * k.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
-    var t = e.target.closest("[data-them]"), c = e.target.closest("[data-chia]");
+    var t = e.target.closest("[data-them]"), c = e.target.closest("[data-chia]"), h = e.target.closest("[data-hoi]");
+    if (h) {
+      var hm = tim(h.dataset.hoi), mauHoi = ($("#xem-mau") || {}).value;
+      chep("Min ơi, mình muốn hỏi mẫu " + hm.name + (hm.note ? " (" + hm.note + ")" : "") + (mauHoi ? ", màu " + mauHoi : "") + ".\n" + linkMau(hm.id)).then(function (ok) { nhanTrong(ok ? "Đã chép câu hỏi, chị dán vào ô chat Zalo là xong" : "Chị nhắn Min tên mẫu " + hm.name + " qua Zalo nhé"); });
+      window.open(MC.zalo, "_blank", "noopener");
+    }
     if (t) {
       var chon = $$(".mon input", xem).filter(function (i) { return i.checked; }).map(function (i) { return +i.value; });
       if (!chon.length) return nhanTrong("Chị chọn ít nhất một món nhé");
@@ -391,7 +396,7 @@
       nhan("Đã thêm " + ten, ["#phieu", "Xem phiếu"]);
     }
     if (c) {
-      var link = (location.protocol === "file:" ? MC.link : location.origin + location.pathname) + "#mau=" + c.dataset.chia, nd = { title: "Min Charie", text: tim(c.dataset.chia).name + ", lụa may đo Min Charie", url: link };
+      var link = linkMau(c.dataset.chia), nd = { title: "Min Charie", text: tim(c.dataset.chia).name + ", lụa may đo Min Charie", url: link };
       if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share(nd).catch(function () { /* khách bấm huỷ */ });
       else chep(link).then(function (ok) { nhanTrong(ok ? "Đã chép đường link của mẫu" : link); });
     }
@@ -399,6 +404,8 @@
   /* Trong tấm xem mẫu, lời nhắn hiện ngay trên nút vì hộp thoại che phần còn lại */
   function nhanTrong(chu) { var p = $("#nhan-trong", xem); if (!p) { p = document.createElement("p"); p.id = "nhan-trong"; p.setAttribute("role", "status"); p.style.cssText = "font-weight:600;color:var(--man);overflow-wrap:anywhere"; $(".xem-nut", xem).appendChild(p); } p.textContent = chu; }
   document.addEventListener("click", function (e) { var b = e.target.closest("[data-mau]"); if (b) moMau(b.dataset.mau); });
+  /* Mẫu đã có trang xem trước riêng thì gửi link đó, để Zalo, Facebook, Threads hiện đúng ảnh và tên mẫu */
+  function linkMau(id) { var g = location.protocol === "file:" ? MC.link : location.origin + location.pathname.replace(/index\.html$/, ""); return g + ((window.MC_CHIA || []).indexOf(id) > -1 ? "m/" + id + "/" : "#mau=" + id); }
   function theoLink() { var h = location.hash.match(/^#mau=([\w-]+)/); if (h && !moMau(h[1], true)) location.hash = "#xuan-thanh"; }
   addEventListener("hashchange", theoLink);
 
@@ -425,9 +432,9 @@
 
     /* Hiện dần: chỉ áp cho phần còn ở dưới màn hình */
     if (!itDong.matches) {
-      var hienDan = new IntersectionObserver(function (ds) { ds.forEach(function (d) { if (d.isIntersecting) { d.target.classList.add("thay"); hienDan.unobserve(d.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+      var hienDan = new IntersectionObserver(function (ds) { ds.forEach(function (d) { if (d.isIntersecting) { d.target.classList.add("thay"); hienDan.unobserve(d.target); } }); }, { rootMargin: "0px 0px 12% 0px" });
       $$(".xt-dau, .ray, .noi-lo-luoi > *, .tua-hang, .loc, .mau-chon > h2, .chat-lua h2, .chat-ds, .buoc li, .hua, .so-do-luoi > *, .to-dau, .hoi-dap-luoi > *").forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add("hien-dan"); hienDan.observe(e); } });
-      $$(".buoc li").forEach(function (e, i) { e.style.transitionDelay = i * 90 + "ms"; });
+      $$(".buoc li").forEach(function (e, i) { e.style.transitionDelay = i * 60 + "ms"; });
     }
 
     /* Video: chỉ tải và chạy khi nhìn thấy, có nút dừng, tôn trọng chế độ tiết kiệm */
