@@ -1,4 +1,5 @@
-/* Min Charie Ver 2. Trang tĩnh: không gửi dữ liệu của khách đi đâu, phiếu may chỉ lưu trong trình duyệt. */
+/* Min Charie Ver 2. Trang tĩnh: phiếu may, số đo, tên khách chỉ lưu trong trình duyệt, không gửi đi đâu.
+   Trang chỉ đếm số lượt xem mẫu và bấm Zalo (hàm dem), không kèm thông tin nào của khách. */
 (function () {
   "use strict";
   var MC = window.MC;
@@ -19,6 +20,25 @@
   function luc() { return Date.now() + lech; }
   /* Ngày theo giờ Việt Nam, dù khách ở múi giờ nào */
   function ngayVN(t) { var d = new Date(t + 7 * 36e5); return { d: d.getUTCDate(), m: d.getUTCMonth() + 1, h: d.getUTCHours(), so: Math.floor((t + 7 * 36e5) / 864e5) }; }
+
+  /* ---------- Đếm lượt xem mẫu, lượt bấm Zalo ----------
+     Chỉ gửi loại và mã mẫu. Trong một lần vào trang, xem lại cùng mẫu chỉ tính một.
+     Không đếm: bản xem thử, khung xem trong trang điều hành, và máy của shop (mở một lần từ trang điều hành là máy đó thôi tính). */
+  var DEM = { url: "https://zrsxqywgzycafgqlrmxx.supabase.co/rest/v1/rpc/web_dem_ghi", khoa: "sb_publishable_-a3okBb7RTCYNcidGGQ6qw_h3Vel-lU" }, daDem = {};
+  if (thamSo.has("khong-dem")) {
+    try { localStorage.setItem("mc-khong-dem", "1"); } catch (e) { /* bỏ qua */ }
+    daDem.tat = 1; thamSo.delete("khong-dem"); history.replaceState(null, "", location.pathname + (String(thamSo) ? "?" + thamSo : "") + location.hash);
+  }
+  function dem(loai, mau) {
+    var k = "mc-dem-" + loai + "-" + mau;
+    try {
+      if (daDem.tat || daDem[k] || location.href.indexOf(MC.link) !== 0 || window.top !== window.self || navigator.webdriver || thamSo.has("xem") || thamSo.has("ngay")) return;
+      daDem[k] = 1;
+      try { if (localStorage.getItem("mc-khong-dem") || sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) { /* trình duyệt chặn lưu thì vẫn đếm một lần */ }
+      fetch(DEM.url, { method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer", headers: { apikey: DEM.khoa, "Content-Type": "application/json" }, body: JSON.stringify({ p_loai: loai, p_mau: mau }) }).catch(function () { /* đếm hụt cũng không sao */ });
+    } catch (e) { /* đếm hỏng không được làm hỏng trang */ }
+  }
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="https://zalo.me"]'); if (a) dem("zalo", "_chung"); });
 
   /* ---------- Mẫu ---------- */
   var xemHet = thamSo.get("xem") === "het";
@@ -253,7 +273,7 @@
     });
   }
   $("#chep").addEventListener("click", chepTin);
-  $("#gui-zalo").addEventListener("click", function () { chepTin(); window.open(MC.zalo, "_blank", "noopener"); });
+  $("#gui-zalo").addEventListener("click", function () { dem("zalo", "_phieu"); chepTin(); window.open(MC.zalo, "_blank", "noopener"); });
 
   /* ---------- Lời nhắn nhỏ ---------- */
   var oNhan = $("#nhan"), hen;
@@ -342,6 +362,7 @@
   var xem = $("#xem"), truoc = null;
   function moMau(id, tuLink) {
     var m = tim(id); if (!m) return false;
+    dem("xem", m.id);
     var chon = macDinh(m), nhieu = m.price.length > 1, tam = m.img.length + (m.clip ? 1 : 0);
     var opt = '<option value="">Giữ màu như ảnh</option>' + ["ruby", "tochau"].map(function (l) { return '<optgroup label="' + MC.silk[l].name + '">' + MC.silk[l].colors.map(function (c) { var t = tenMau(l, c[0]); return '<option value="' + esc(t) + '"' + (t === phieu.mau ? " selected" : "") + ">" + esc(c[0]) + "</option>"; }).join("") + "</optgroup>"; }).join("");
     xem.innerHTML = '<button type="button" class="dong" data-dong aria-label="Đóng"></button><div class="xem-khung"><div class="xem-anh" tabindex="0" aria-label="Ảnh của mẫu, vuốt ngang để xem thêm">' +
@@ -383,6 +404,7 @@
     var l = e.target.closest("[data-lat]"); if (l) { var k = $(".xem-anh", xem); return k.scrollBy({ left: l.dataset.lat * k.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
     var t = e.target.closest("[data-them]"), c = e.target.closest("[data-chia]"), h = e.target.closest("[data-hoi]");
     if (h) {
+      dem("zalo", h.dataset.hoi);
       var hm = tim(h.dataset.hoi), mauHoi = ($("#xem-mau") || {}).value;
       chep("Min ơi, mình muốn hỏi mẫu " + hm.name + (hm.note ? " (" + hm.note + ")" : "") + (mauHoi ? ", màu " + mauHoi : "") + ".\n" + linkMau(hm.id)).then(function (ok) { nhanTrong(ok ? "Đã chép câu hỏi, chị dán vào ô chat Zalo là xong" : "Chị nhắn Min tên mẫu " + hm.name + " qua Zalo nhé"); });
       window.open(MC.zalo, "_blank", "noopener");
