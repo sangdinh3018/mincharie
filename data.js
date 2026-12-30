@@ -21,8 +21,7 @@ window.MC = {
   /* 7 mẫu Xuân Thảnh, theo bảng giá Quỳnh chốt ngày 18/12/2026. */
   xt: [
     { id: "yen-chi", so: 1, cat: "dao-pho", name: "Yên Chi", note: "Set áo đỏ chéo vai, chân váy ngắn mix tà", hook: "Đỏ chéo vai cho mùa tất niên", open: "2026-12-20T21:00:00+07:00", img: ["assets/up/yen-chi-20261230000445-1.webp", "assets/up/yen-chi-20261230000445-2.webp", "assets/up/yen-chi-20261230000445-3.webp"], price: [["Áo", "430.000"], ["Chân váy", "380.000"]] },
-    { id: "ruou-xuan", so: 2, cat: "dam", name: "Rượu Xuân", note: "Đầm đỏ rượu cổ đổ, tay bồng", hook: "Đỏ rượu cho Tết, nâng ly là thấy xuân", open: "2026-12-21T21:00:00+07:00",
-      img: ["assets/xt/2-a", "assets/xt/2-b"], clip: "assets/clip/hero.mp4", price: [["", "780.000"]] },
+    { id: "ruou-xuan", so: 2, cat: "dam", name: "Rượu Xuân", note: "Đầm đỏ rượu cổ đổ, tay bồng", hook: "Đỏ rượu cho Tết, nâng ly là thấy xuân", open: "2026-12-23T07:13:00+07:00", img: ["assets/xt/2-a", "assets/xt/2-b", "assets/up/ruou-xuan-20261230001318-1.webp"], clip: "assets/clip/hero.mp4", price: [["", "780.000"]] },
     { id: "nau-tram", so: 3, cat: "set-do", name: "Nâu Trầm", note: "Set áo nâu cổ bẻ tay bồng, chân váy", hook: "Xuân chậm lại, mình cũng chậm lại", open: "2026-12-22T21:00:00+07:00",
       img: ["assets/xt/3-a", "assets/xt/3-b"], clip: "assets/clip/3.mp4", price: [["Áo", "430.000"], ["Chân váy", "425.000"]] },
     { id: "nut-duyen", so: 4, cat: "dam", name: "Nút Duyên", note: "Đầm nâu mận cổ yếm, xoắn eo", hook: "Thắt một nút duyên ngang eo, giấu khéo vòng hai", open: "2026-12-23T21:00:00+07:00",
