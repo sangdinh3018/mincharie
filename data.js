@@ -34,7 +34,7 @@ window.MC = {
   /* Tủ đồ, theo "Min Charie - Catalog.pdf". Bảy mẫu Xuân Thảnh ở trên tự vào tủ khi tới giờ ra mắt. */
   items: [
     /* Áo dài du xuân */
-    { id: "p18", cat: "ao-dai", name: "Áo dài Xuân Kiều", note: "Áo dài Nha Xá - 4 tà", hook: "Xuân sang, Kiều bước bên hoa, Áo dài vạt lụa thướt tha nắng vàng.", img: ["assets/up/ao-dai-xuan-kieu-20261230013555-1.webp", "assets/up/ao-dai-xuan-kieu-20261230013555-2.webp", "assets/up/ao-dai-xuan-kieu-20261230013555-3.webp", "assets/up/ao-dai-xuan-kieu-20261230013555-4.webp"], price: [["Áo", "999.000"], ["Quần", "400.000"]] },
+    { id: "p18", cat: "ao-dai", name: "Áo dài Xuân Kiều", note: "Áo dài Nha Xá - 4 tà", hook: "Xuân sang, Kiều bước bên hoa, Áo dài vạt lụa thướt tha nắng vàng.", open: "2026-12-30T08:37:00+07:00", img: ["assets/up/ao-dai-xuan-kieu-20261230013555-1.webp", "assets/up/ao-dai-xuan-kieu-20261230013555-2.webp", "assets/up/ao-dai-xuan-kieu-20261230013555-3.webp", "assets/up/ao-dai-xuan-kieu-20261230013555-4.webp"], price: [["Áo", "1.900.000"], ["Quần", "650.000"]] },
     { id: "p19", cat: "ao-dai", name: "Áo dài Xuân Kiều", note: "vàng", img: ["assets/p/19-a.webp","assets/p/19-b.webp"], price: [["Áo", "999.000"], ["Quần", "400.000"]] },
     { id: "p20", cat: "ao-dai", name: "Áo dài lụa trơn", note: "", img: ["assets/p/20-a.webp","assets/p/20-b.webp"], price: [["", "750.000"]] },
 
