@@ -62,7 +62,7 @@ window.MC = {
 
     /* Set đi làm */
     { id: "p48", cat: "set-do", name: "Set Thanh Nhã", note: "", hook: "Sáng mai phố thị vội vàng Thanh Nhã một set, nhẹ nhàng bước đi", img: ["assets/up/set-thanh-nha-20270101184159-1.jpg", "assets/up/set-thanh-nha-20270101184159-2.jpg", "assets/up/set-thanh-nha-20270101184159-3.jpg"], price: [["Áo sơ mi suông", "450.000"], ["Quần suông cạp rời", "430.000"]] },
-    { id: "p49", cat: "set-do", name: "Áo nơ cổ và chân váy đuôi cá", note: "", img: ["assets/p/49-a.webp","assets/p/49-b.webp"], price: [["Áo nơ cổ", "380.000"], ["Chân váy đuôi cá", "425.000"]] },
+    { id: "p49", cat: "set-do", name: "Set Nguyệt Quang", note: "", hook: "Trăng rơi xuống áo em rồi Nguyệt Quang một bước, cả đời người say", img: ["assets/up/set-nguyet-quang-20270101185035-1.jpg", "assets/up/set-nguyet-quang-20270101185035-2.jpg", "assets/up/set-nguyet-quang-20270101185035-3.jpg", "assets/up/set-nguyet-quang-20270101185035-4.jpg", "assets/up/set-nguyet-quang-20270101185035-5.jpg", "assets/up/set-nguyet-quang-20270101185035-6.jpg"], price: [["Áo Nơ Vương", "380.000"], ["Chân váy đuôi cá", "425.000"]] },
     { id: "p50", cat: "set-do", name: "Áo nơ cổ và chân váy A xéo canh", note: "", img: ["assets/p/50-a.webp","assets/p/50-b.webp"], price: [["Áo nơ cổ", "380.000"], ["Chân váy A xéo canh M1", "425.000"]] },
     { id: "p51", cat: "set-do", name: "Áo buộc nơ và chân váy A xéo canh", note: "", img: ["assets/p/51-a.webp","assets/p/51-b.webp"], price: [["Áo buộc nơ", "430.000"], ["Chân váy A xéo canh M2", "425.000"]] },
     { id: "p52", cat: "set-do", name: "Áo buộc nơ và chân váy chấm bi", note: "", img: ["assets/p/52-a.webp","assets/p/52-b.webp"], price: [["Áo buộc nơ", "430.000"], ["Chân váy đuôi cá chấm bi", "425.000"]] },
