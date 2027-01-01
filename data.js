@@ -57,7 +57,7 @@ window.MC = {
     { id: "p40", cat: "dam", name: "Đầm Chồi Xuân", note: "Đầm khoét nách mẫu cổ vuông, phom ôm đuôi cá", hook: "Chồi Xuân xanh mướt dáng ai Khoét nách cổ rộng, bờ vai gọi mời", img: ["assets/up/dam-choi-xuan-20270101181828-1.jpg", "assets/up/dam-choi-xuan-20270101181828-2.jpg", "assets/up/dam-choi-xuan-20270101181828-3.jpg", "assets/up/dam-choi-xuan-20270101181828-4.jpg", "assets/up/dam-choi-xuan-20270101181828-5.jpg"], price: [["", "700.000"]] },
     { id: "p41", cat: "dam", name: "Đầm Thong Dong", note: "Đầm 2 dây suông, cổ có thể thay đổi tùy ý", hook: "Thong Dong lụa óng màu rêu Hai dây suông nhẹ, gió chiều lả lơi", img: ["assets/p/41-a.webp", "assets/p/41-b.webp", "assets/up/dam-thong-dong-20270101182056-1.jpg", "assets/up/dam-thong-dong-20270101182056-2.jpg"], price: [["", "650.000"]] },
     { id: "p42", cat: "dam", name: "Đầm 2 dây ôm vừa", note: "", an: true, img: ["assets/p/42-a.webp", "assets/p/42-b.webp"], price: [["", ""]] },
-    { id: "p43", cat: "dam", name: "Đầm khoét nách suông M2", note: "", img: ["assets/p/43-a.webp","assets/p/43-b.webp"], price: [["", "680.000"]] },
+    { id: "p43", cat: "dam", name: "Đầm Khói Sương", note: "Đầm xoắn lưng, rộng vừa phải", hook: "Khói Sương suông nhẹ mơ màng Lưng xoắn khẽ hở, ai mang nhớ về", img: ["assets/up/dam-khoi-suong-20270101182855-1.jpg", "assets/up/dam-khoi-suong-20270101182855-2.jpg"], price: [["", "680.000"]] },
     { id: "p44", cat: "dam", name: "Đầm khoét nách ôm M1", note: "", img: ["assets/p/44-a.webp","assets/p/44-b.webp"], price: [["", "700.000"]] },
 
     /* Set đi làm */
