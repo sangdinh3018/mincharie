@@ -71,7 +71,7 @@ window.MC = {
     { id: "p56", cat: "set-do", name: "Mây Hồng", note: "", hook: "Mây Hồng bồng bềnh tay xinh Váy trắng ngắn nhẹ, dáng xinh ngọt ngào", img: ["assets/up/may-hong-20270101191340-1.jpg", "assets/up/may-hong-20270101191340-2.jpg", "assets/up/may-hong-20270101191340-3.jpg"], price: [["Áo eo tay chuông", "390.000"], ["Chân váy ngắn M1", "350.000"]] },
     { id: "p57", cat: "set-do", name: "Áo tay hến M1", note: "", an: true, img: ["assets/p/57-a.webp", "assets/p/57-b.webp"], price: [["Áo tay hến M1", "390.000"], ["Chân váy đuôi cá 1L", "425.000"]] },
     { id: "p58", cat: "set-do", name: "Thủy Tiên", note: "", hook: "Thủy Tiên xanh biếc như mơ Áo khoét váy cá, ngẩn ngơ bao người", img: ["assets/up/thuy-tien-20270101195514-1.jpg", "assets/up/thuy-tien-20270101195514-2.jpg", "assets/up/thuy-tien-20270101195514-3.jpg"], price: [["Áo khoét nách M1", "295.000"], ["Chân váy đuôi cá 1L", "425.000"]] },
-    { id: "p59", cat: "set-do", name: "Áo sơ mi cổ nhọn", note: "", img: ["assets/p/59-a.webp","assets/p/59-b.webp"], price: [["", "450.000"]] },
+    { id: "p59", cat: "set-do", name: "Sơ mi Trúc Lá", note: "", hook: "Trúc Lá cổ nhọn thanh tao Sơ mi lụa mướt, dáng nào cũng xinh", img: ["assets/p/59-a.webp", "assets/p/59-b.webp", "assets/up/so-mi-truc-la-20270101200034-1.jpg", "assets/up/so-mi-truc-la-20270101200034-2.jpg", "assets/up/so-mi-truc-la-20270101200034-3.jpg", "assets/up/so-mi-truc-la-20270101200034-4.jpg", "assets/up/so-mi-truc-la-20270101200034-5.jpg"], price: [["", "450.000"]] },
     { id: "p60", cat: "set-do", name: "Quần suông chun", note: "", img: ["assets/p/60-a.webp","assets/p/60-b.webp"], price: [["", "399.000"]] },
 
     /* Dạo phố */
