@@ -39,7 +39,7 @@ window.MC = {
     { id: "p20", cat: "ao-dai", name: "Áo dài Yếm Ngọc", note: "Áo dài Yếm hở lưng", hook: "Yếm Ngọc buông nhẹ bờ vai Lưng trần khẽ hé nắng mai dịu dàng", img: ["assets/p/20-a.webp", "assets/p/20-b.webp", "assets/up/ao-dai-yem-ngoc-20270101172638-1.jpg", "assets/up/ao-dai-yem-ngoc-20270101172638-2.jpg", "assets/up/ao-dai-yem-ngoc-20270101172638-3.jpg"], price: [["", "790.000"]] },
 
     /* Đầm đi tiệc */
-    { id: "p25", cat: "dam", name: "Đầm 2 dây mút ngực", note: "", img: ["assets/p/25-a.webp","assets/p/25-b.webp"], price: [["", "750.000"]] },
+    { id: "p25", cat: "dam", name: "Đầm Dạ Nguyệt", note: "Đầm 2 dây, có mút ngực, hở lưng", hook: "Dạ Nguyệt lụa mướt ngà ngà, Lưng trần dây mảnh, trăng xa ngẩn nhìn", img: ["assets/up/dam-da-nguyet-20270101173129-1.jpg", "assets/up/dam-da-nguyet-20270101173129-2.jpg", "assets/up/dam-da-nguyet-20270101173129-3.jpg", "assets/up/dam-da-nguyet-20270101173129-4.jpg", "assets/up/dam-da-nguyet-20270101173129-5.jpg"], price: [["", "750.000"]] },
     { id: "p26", cat: "dam", name: "Đầm yếm / Áo dài yếm", note: "", img: ["assets/p/26-a.webp","assets/p/26-b.webp"], price: [["", "750.000"]] },
     { id: "p27", cat: "dam", name: "Đầm Camel", note: "", img: ["assets/p/27-a.webp","assets/p/27-b.webp"], price: [["", "680.000"]] },
     { id: "p28", cat: "dam", name: "Đầm Amy", note: "", img: ["assets/p/28-a.webp","assets/p/28-b.webp"], price: [["", "750.000"]] },
