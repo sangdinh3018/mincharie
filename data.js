@@ -41,7 +41,7 @@ window.MC = {
     /* Đầm đi tiệc */
     { id: "p25", cat: "dam", name: "Đầm Dạ Nguyệt", note: "Đầm 2 dây, có mút ngực, hở lưng", hook: "Dạ Nguyệt lụa mướt ngà ngà, Lưng trần dây mảnh, trăng xa ngẩn nhìn", img: ["assets/up/dam-da-nguyet-20270101173129-1.jpg", "assets/up/dam-da-nguyet-20270101173129-2.jpg", "assets/up/dam-da-nguyet-20270101173129-3.jpg", "assets/up/dam-da-nguyet-20270101173129-4.jpg", "assets/up/dam-da-nguyet-20270101173129-5.jpg"], price: [["", "750.000"]] },
     { id: "p26", cat: "dam", name: "Đầm Yếm Ngọc", note: "Đầm Yếm hở lưng", hook: "Đầm Yếm Ngọc trắng tinh khôi Lưng trần khẽ hé, rạng ngời sắc xuân", img: ["assets/up/dam-yem-ngoc-20270101173428-1.jpg", "assets/up/dam-yem-ngoc-20270101173428-2.jpg", "assets/up/dam-yem-ngoc-20270101173428-3.jpg"], price: [["", "750.000"]] },
-    { id: "p27", cat: "dam", name: "Đầm Camel", note: "", img: ["assets/p/27-a.webp","assets/p/27-b.webp"], price: [["", "680.000"]] },
+    { id: "p27", cat: "dam", name: "Đầm Hoàng Hôn", note: "Đầm 2 dây hở lưng Camel", hook: "Hoàng Hôn lụa óng sắc cam Lưng trần dây mảnh, nắng làm say ai", img: ["assets/up/dam-hoang-hon-20270101173736-1.jpg", "assets/up/dam-hoang-hon-20270101173736-2.jpg", "assets/up/dam-hoang-hon-20270101173736-3.jpg", "assets/up/dam-hoang-hon-20270101173736-4.jpg"], price: [["", "680.000"]] },
     { id: "p28", cat: "dam", name: "Đầm Amy", note: "", img: ["assets/p/28-a.webp","assets/p/28-b.webp"], price: [["", "750.000"]] },
     { id: "p29", cat: "dam", name: "Đầm Mơ", note: "", img: ["assets/p/29-a.webp","assets/p/29-b.webp"], price: [["", "750.000"]] },
     { id: "p30", cat: "dam", name: "Đầm cổ đổ tay dài mẫu 2", note: "", img: ["assets/p/30-a.webp"], price: [["", "750.000"]] },
