@@ -77,7 +77,7 @@ window.MC = {
     /* Dạo phố */
     { id: "p63", cat: "dao-pho", name: "Hạ Vy", note: "Áo yếm tết cổ, kín lưng, quần suông chun mềm", hook: "Hạ Vy áo trắng nhẹ tênh Cổ tết dây mảnh, chông chênh nắng chiều", img: ["assets/p/63-b.webp", "assets/up/ao-yem-ha-vy-20270101202640-1.jpg"], price: [["Áo yếm Hạ Vy", "350.000"], ["Quần Tự Tại", "399.000"]] },
     { id: "p64", cat: "dao-pho", name: "Ngân Hà", note: "", img: ["assets/up/ao-sol-20270101202954-1.jpg", "assets/up/ao-sol-20270101202954-2.jpg", "assets/up/ao-sol-20270101202954-3.jpg"], price: [["Áo Dạ Khúc", "380.000"], ["Chân váy ngắn Sải Bước canh thẳng", "350.000"]] },
-    { id: "p65", cat: "dao-pho", name: "Áo khoét nách M2", note: "", img: ["assets/p/65-a.webp","assets/p/65-b.webp"], price: [["", "295.000"]] },
+    { id: "p65", cat: "dao-pho", name: "Nắng Hạ", note: "", hook: "Nắng Hạ vàng nhạt dịu dàng Áo khoét quần rộng, nhẹ nhàng dạo chơi", img: ["assets/up/nang-ha-20270101203936-1.jpg", "assets/up/nang-ha-20270101203936-2.jpg", "assets/up/nang-ha-20270101203936-3.jpg", "assets/up/nang-ha-20270101203936-4.jpg"], price: [["Áo Thủy Tiên m2", "295.000"], ["Quần Thanh Nhã cạp liền", "430.000"]] },
     { id: "p66", cat: "dao-pho", name: "Bộ áo quần dạo phố", note: "", img: ["assets/p/66-a.webp","assets/p/66-b.webp"], price: [["Áo", "295.000"], ["Quần", "399.000"]] },
     { id: "p67", cat: "dao-pho", name: "Áo hai dây", note: "", img: ["assets/p/67-a.webp","assets/p/67-b.webp"], price: [["", "350.000"]] },
     { id: "p68", cat: "dao-pho", name: "Áo khoét nách M1", note: "", img: ["assets/p/68-a.webp","assets/p/68-b.webp"], price: [["", "295.000"]] },
