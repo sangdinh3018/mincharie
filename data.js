@@ -58,7 +58,7 @@ window.MC = {
     { id: "p41", cat: "dam", name: "Đầm Thong Dong", note: "Đầm 2 dây suông, cổ có thể thay đổi tùy ý", hook: "Thong Dong lụa óng màu rêu Hai dây suông nhẹ, gió chiều lả lơi", img: ["assets/p/41-a.webp", "assets/p/41-b.webp", "assets/up/dam-thong-dong-20270101182056-1.jpg", "assets/up/dam-thong-dong-20270101182056-2.jpg"], price: [["", "650.000"]] },
     { id: "p42", cat: "dam", name: "Đầm 2 dây ôm vừa", note: "", an: true, img: ["assets/p/42-a.webp", "assets/p/42-b.webp"], price: [["", ""]] },
     { id: "p43", cat: "dam", name: "Đầm Khói Sương", note: "Đầm xoắn lưng, rộng vừa phải", hook: "Khói Sương suông nhẹ mơ màng Lưng xoắn khẽ hở, ai mang nhớ về", img: ["assets/up/dam-khoi-suong-20270101182855-1.jpg", "assets/up/dam-khoi-suong-20270101182855-2.jpg"], price: [["", "680.000"]] },
-    { id: "p44", cat: "dam", name: "Đầm khoét nách ôm M1", note: "", img: ["assets/p/44-a.webp","assets/p/44-b.webp"], price: [["", "700.000"]] },
+    { id: "p44", cat: "dam", name: "Đầm Thạch Anh", note: "Đầm khoét nách phom ôm vừa phải, cổ đáp", hook: "Thạch Anh tím biếc lung linh Ôm eo khoét nách, dáng hình kiêu sa", img: ["assets/up/dam-thach-anh-20270101183535-1.jpg", "assets/up/dam-thach-anh-20270101183535-2.jpg", "assets/up/dam-thach-anh-20270101183535-3.jpg", "assets/up/dam-thach-anh-20270101183535-4.jpg"], price: [["", "700.000"]] },
 
     /* Set đi làm */
     { id: "p48", cat: "set-do", name: "Sơ mi suông và quần suông", note: "", img: ["assets/p/48-a.webp","assets/p/48-b.webp"], price: [["Áo sơ mi suông", "450.000"], ["Quần suông mẫu 2", "430.000"]] },
