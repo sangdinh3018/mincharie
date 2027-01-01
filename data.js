@@ -75,7 +75,7 @@ window.MC = {
     { id: "p60", cat: "set-do", name: "Quần Tự Tại", note: "Quần suông chun mềm", hook: "Tự Tại quần lụa thênh thang Lưng chun êm ái, nhẹ nhàng bước đi", img: ["assets/up/quan-tu-tai-20270101200728-1.jpg", "assets/up/quan-tu-tai-20270101200728-2.jpg", "assets/up/quan-tu-tai-20270101200728-3.jpg"], price: [["Quần Tự Tại", "399.000"], ["Sơ mi Thanh Nhã", "450.000"]] },
 
     /* Dạo phố */
-    { id: "p63", cat: "dao-pho", name: "Áo yếm tết cổ", note: "", img: ["assets/p/63-a.webp","assets/p/63-b.webp"], price: [["Áo yếm tết cổ", "350.000"], ["Quần suông M1", "430.000"]] },
+    { id: "p63", cat: "dao-pho", name: "Áo yếm Hạ Vy", note: "Áo yếm tết cổ, kín lưng", hook: "Hạ Vy áo trắng nhẹ tênh Cổ tết dây mảnh, chông chênh nắng chiều", img: ["assets/p/63-b.webp", "assets/up/ao-yem-ha-vy-20270101202640-1.jpg"], price: [["Áo yếm tết cổ", "350.000"], ["Quần Tự Tại", "399.000"]] },
     { id: "p64", cat: "dao-pho", name: "Áo Sol", note: "", img: ["assets/p/64-a.webp","assets/p/64-b.webp"], price: [["Áo Sol", "380.000"], ["Chân váy ngắn M1", "350.000"]] },
     { id: "p65", cat: "dao-pho", name: "Áo khoét nách M2", note: "", img: ["assets/p/65-a.webp","assets/p/65-b.webp"], price: [["", "295.000"]] },
     { id: "p66", cat: "dao-pho", name: "Bộ áo quần dạo phố", note: "", img: ["assets/p/66-a.webp","assets/p/66-b.webp"], price: [["Áo", "295.000"], ["Quần", "399.000"]] },
